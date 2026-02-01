@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador de Netlify CMS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/netlify-cms@2.13.0/dist/cms.min.css">
+</head>
+<body>
+  <div id="cms"></div>
+  
+  <!-- Incluir Netlify CMS -->
+  <script src="https://cdn.jsdelivr.net/npm/netlify-cms@2.13.0/dist/cms.min.js"></script>
+  <script>
+    // Configuración de Netlify CMS
+    window.CMS_MANUAL_INIT = true;  // Evita que Netlify CMS inicie automáticamente, se configura manualmente
+
+    window.addEventListener('load', function () {
+      // Se inicia Netlify CMS
+      CMS.init();
+    });
+  </script>
+</body>
+</html>

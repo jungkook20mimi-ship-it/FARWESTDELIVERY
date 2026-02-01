@@ -1,0 +1,26 @@
+backend:
+  name: git-gateway  # Utiliza Git Gateway para la autenticación y el almacenamiento en GitHub
+  branch: main       # O la rama en la que estés trabajando, típicamente 'main'
+
+media_folder: "static/uploads"  # Carpeta donde se almacenarán los archivos multimedia (como imágenes)
+public_folder: "/uploads"      # Ruta pública para los archivos subidos
+
+collections:
+  - name: "pages"  # Nombre de la colección
+    label: "Páginas"
+    folder: "src/pages"  # Carpeta donde se encuentran las páginas de contenido
+    create: true         # Permite crear nuevas páginas
+    slug: "{{slug}}"     # El slug se generará automáticamente según el nombre del archivo
+    fields:
+      - { label: "Título", name: "title", widget: "string" }   # Campo para el título de la página
+      - { label: "Contenido", name: "body", widget: "markdown" } # Campo para el contenido en Markdown
+
+  - name: "products"   # Colección para productos
+    label: "Productos"
+    folder: "src/products"  # Carpeta donde se guardan los productos
+    create: true            # Permite crear nuevos productos
+    slug: "{{slug}}"        # El slug se genera según el nombre del archivo
+    fields:
+      - { label: "Nombre del Producto", name: "name", widget: "string" }   # Campo para el nombre del producto
+      - { label: "Descripción", name: "description", widget: "text" }       # Campo para la descripción del producto
+      - { label: "Precio", name: "price", widget: "number" }                # Campo para el precio del producto
